@@ -211,120 +211,126 @@ class _ConverterHomeState extends State<ConverterHome> {
           title: const Text('Image Convert + Resize'),
           backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         ),
-        body: Padding(
-          padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 30),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _isSelectingImages
-                      ? Row(
-                          children: [
-                            SizedBox(
-                              width: 30,
-                              height: 30,
-                              child: CircularProgressIndicator(
-                                color: Colors.green,
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 30),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    _isSelectingImages
+                        ? Row(
+                            children: [
+                              SizedBox(
+                                width: 30,
+                                height: 30,
+                                child: CircularProgressIndicator(
+                                  color: Colors.green,
+                                ),
                               ),
-                            ),
-                            SizedBox(width: 10),
-                            Text(
-                              'Loading Photos... ',
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                          ],
-                        )
-                      : Row(
-                          children: [
-                            Text(
-                              'Photos Selected: ',
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                            Text('${selectedImages.length} '),
-                          ],
-                        ),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Theme.of(
-                        context,
-                      ).colorScheme.inversePrimary,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(0),
-                      ),
-                    ),
-                    onPressed: pickImages,
-                    child: const Text('SELECT PHOTOS'),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 20),
-              const Text(
-                "Output Format",
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 10),
-
-              _selectFormat(),
-              const SizedBox(height: 12),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'Image Quality: ',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      _qualityTextField(),
-                      Text('%'),
-                    ],
-                  ),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'Resize: ',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      _resizeTextField(),
-                      Text('%'),
-                    ],
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 15),
-              _convertSuccessful
-                  ? _successWidget()
-                  : Center(
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Theme.of(
-                            context,
-                          ).colorScheme.inversePrimary,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(0),
+                              SizedBox(width: 10),
+                              Text(
+                                'Loading Photos... ',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                            ],
+                          )
+                        : Row(
+                            children: [
+                              Text(
+                                'Photos Selected: ',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              Text('${selectedImages.length} '),
+                            ],
                           ),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Theme.of(
+                          context,
+                        ).colorScheme.inversePrimary,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(0),
                         ),
-                        onPressed: _isSelectingImages || _isConverting
-                            ? null
-                            : () {
-                                // hide keyboard
-                                HitTestBehavior.opaque;
-                                FocusScope.of(context).unfocus();
-                                //convert images
-                                _convertImages();
-                              },
-                        child: _isConverting
-                            ? _isConvertingWidget()
-                            : Text('CONVERT PHOTOS'),
                       ),
+                      onPressed: pickImages,
+                      child: const Text('SELECT PHOTOS'),
                     ),
-            ],
+                  ],
+                ),
+
+                const SizedBox(height: 20),
+                const Text(
+                  "Output Format",
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 10),
+
+                _selectFormat(),
+                const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'Image Quality: ',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        _qualityTextField(),
+                        Text('%'),
+                      ],
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'Resize: ',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        _resizeTextField(),
+                        Text('%'),
+                      ],
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 15),
+                _convertSuccessful
+                    ? _successWidget()
+                    : Center(
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Theme.of(
+                              context,
+                            ).colorScheme.inversePrimary,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(0),
+                            ),
+                          ),
+                          onPressed:
+                              _isSelectingImages ||
+                                  _isConverting ||
+                                  selectedImages.isEmpty
+                              ? null
+                              : () {
+                                  // hide keyboard
+                                  HitTestBehavior.opaque;
+                                  FocusScope.of(context).unfocus();
+                                  //convert images
+                                  _convertImages();
+                                },
+                          child: _isConverting
+                              ? _isConvertingWidget()
+                              : Text('CONVERT PHOTOS'),
+                        ),
+                      ),
+                SizedBox(height: 150),
+              ],
+            ),
           ),
         ),
         // 🎯 Put the BannerAd in bottomNavigationBar
@@ -371,18 +377,25 @@ class _ConverterHomeState extends State<ConverterHome> {
           children: [
             Icon(Icons.check_circle, color: Colors.green),
             SizedBox(width: 8),
-            Text('Success', style: TextStyle(fontWeight: FontWeight.bold,fontSize: 15)),
+            Text(
+              'Success',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+            ),
           ],
         ),
         SizedBox(height: 2),
         Text(
           '${selectedImages.length > 1 ? 'Photos' : 'Photo'}'
-          ' saved in: ',
-          style: TextStyle(color: Colors.blue),
+          ' successfully saved in: ',
+          style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
         ),
         SelectableText(
           'Download/Image Convert + Resize',
-          style: TextStyle(color: Colors.green),
+          style: TextStyle(
+            color: Colors.green,
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ],
     );

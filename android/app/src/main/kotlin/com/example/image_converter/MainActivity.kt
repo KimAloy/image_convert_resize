@@ -1,4 +1,4 @@
-package app.aloysiuskimbowa.imageconvertresize
+package app.mellazine.imageconvertresize
 
 import io.flutter.embedding.android.FlutterActivity
 
